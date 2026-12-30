@@ -1,0 +1,486 @@
+@import "tailwindcss";
+
+@theme {
+  /* Waypoint design tokens — single source for utility generation.
+     (Replaces the never-loaded tailwind.config.js token layer; the legacy
+     --spacing-* overrides were deliberately NOT ported.) */
+  --color-surface-canvas: #121316;
+  --color-surface-card-base: #1c1d22;
+  --color-surface-card-hover: #25272e;
+  --color-surface-card-high: #2f313a;
+  --color-border-subtle: rgba(255, 255, 255, 0.06);
+
+  --color-accent-primary-green: #34d399;
+  --color-accent-neon-mint: #4ade80;
+  --color-accent-gold-yellow: #facc15;
+  --color-accent-muted-cyan: #2dd4bf;
+  --color-accent-soft-coral: #fb7185;
+
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #9ca3af;
+  --color-text-muted: #6b7280;
+
+  --font-sans: Familjen Grotesk, sans-serif;
+  --font-heading: 'Bricolage Grotesque', sans-serif;
+  --font-body: 'Familjen Grotesk', sans-serif;
+  --font-ui: 'Familjen Grotesk', sans-serif;
+  --font-numbers: 'Space Mono', monospace;
+
+  --text-display-1: 40px;
+  --text-display-1--line-height: 1.05;
+  --text-display-1--font-weight: 800;
+  --text-display-1--letter-spacing: -0.03em;
+  --text-display-2: 56px;
+  --text-display-2--line-height: 1;
+  --text-display-2--font-weight: 700;
+  --text-display-2--letter-spacing: -0.03em;
+  --text-heading-1: 26px;
+  --text-heading-1--line-height: 1.25;
+  --text-heading-1--font-weight: 700;
+  --text-heading-1--letter-spacing: -0.02em;
+  --text-heading-2: 18px;
+  --text-heading-2--line-height: 1.3;
+  --text-heading-2--font-weight: 600;
+  --text-subheading: 14px;
+  --text-subheading--line-height: 1.5;
+  --text-subheading--font-weight: 500;
+  --text-body: 14px;
+  --text-body--line-height: 1.5;
+  --text-small: 12px;
+  --text-small--line-height: 1.5;
+  --text-badge: 11px;
+  --text-badge--line-height: 1.5;
+  --text-badge--font-weight: 600;
+
+  --radius-card: 16px;
+  --radius-card-lg: 24px;
+  --radius-btn: 9999px;
+  --radius-input: 12px;
+  --radius-pill: 9999px;
+  --radius-progress: 9999px;
+
+  --shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
+  --shadow-card-hover: 0 8px 30px -4px rgba(0, 0, 0, 0.6);
+  --shadow-focus: 0 0 0 2px #34d399;
+}
+
+:root {
+  /* Zarss Design System - Surfaces & Backgrounds */
+  --color-surface-canvas: #121316;
+  --color-surface-card-base: #1c1d22;
+  --color-surface-card-hover: #25272e;
+  --color-surface-card-high: #2f313a;
+  --color-border-subtle: rgba(255, 255, 255, 0.06);
+
+  /* Zarss Design System - Primary & Data Accents */
+  --color-accent-primary-green: #34d399;
+  --color-accent-neon-mint: #4ade80;
+  --color-accent-gold-yellow: #facc15;
+  --color-accent-muted-cyan: #2dd4bf;
+  --color-accent-soft-coral: #fb7185;
+
+  /* Zarss Design System - Typography & Neutrals */
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #9ca3af;
+  --color-text-muted: #6b7280;
+
+  /* Semantic aliases */
+  --color-bg: #121316;
+  --color-surface: #1c1d22;
+  --color-surface-hover: #25272e;
+  --color-surface-high: #2f313a;
+  --color-border: rgba(255, 255, 255, 0.06);
+  --color-text: #ffffff;
+  --color-text-dim: #9ca3af;
+  --color-text-quiet: #6b7280;
+  --color-accent: #34d399;
+  --color-accent-muted: #4ade80;
+  --color-warning: #facc15;
+  --color-danger: #fb7185;
+  --color-info: #2dd4bf;
+
+  /* Base styles */
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Role assignments: headings → Bricolage; standalone figures → Space Mono.
+   `.text-heading-1.tabular-nums` (stat values) beats the heading rule. */
+@layer base {
+  .text-display-1,
+  .text-heading-1 {
+    font-family: var(--font-heading);
+  }
+
+  .text-display-2,
+  .text-heading-1.tabular-nums {
+    font-family: var(--font-numbers);
+  }
+}
+
+body {
+  margin: 0;
+}
+
+/* Tabular numbers for data that changes */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Expressive-motion primitives (redesign program 2026-10-29).
+   All entrances run once on mount; every one is opt-out via reduced motion. */
+@keyframes wp-grow-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes wp-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes wp-dot-pop {
+  from { opacity: 0; transform: translateY(-50%) scale(0.4); }
+  to { opacity: 1; transform: translateY(-50%) scale(1); }
+}
+
+/* Deep-link wayfinding (2026-10-30): arriving from the Today page's "Open"
+   link, the target topic row scrolls into view and receives a green tint
+   that fades. The color IS the message (state feedback, no spatial
+   movement), so unlike the entrance primitives above this one runs under
+   reduced motion too — wayfinding must stay legible. */
+@keyframes wp-flash {
+  from { background-color: rgba(52, 211, 153, 0.12); }
+  to { background-color: transparent; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Progress fills sweep from their left edge. The element keeps its final
+     width in an inline style / tailwind class; the keyframe drives a scaleX
+     transform so layout is never animated. transform-origin defaults to
+     center, so this class sets it left. */
+  .wp-fill {
+    transform-origin: left center;
+    animation: wp-grow-x 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--wp-delay, 0ms);
+  }
+
+  .wp-rise {
+    animation: wp-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--wp-delay, 0ms);
+  }
+
+  /* Expressive hover arrow: quick 4px slide on a decelerating curve */
+  .wp-arrow {
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), color 120ms ease-out;
+  }
+
+  .group:hover .wp-arrow {
+    transform: translateX(4px);
+  }
+
+  /* Nav active-mark dot: fades and grows in, decelerating into place */
+  .wp-dot-pop {
+    animation: wp-dot-pop 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+}
+
+/* Deep-link flash class: lives outside the motion media blocks on purpose
+   (see the keyframes above — it is reduced-motion safe). */
+.wp-flash {
+  animation: wp-flash 1400ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wp-fill,
+  .wp-rise,
+  .wp-dot-pop {
+    animation: none;
+  }
+
+  .wp-arrow {
+    transition-property: color;
+  }
+}
+
+/* AI loader: dual contra-rotating comet rings (green outer, gold inner)
+   around a pulsing mint core. Reduced motion falls back to a calm pulse. */
+@keyframes wp-ai-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes wp-ai-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.6); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wp-ai-orbit,
+  .wp-ai-orbit-gold {
+    background: conic-gradient(from 90deg, transparent 0deg, transparent 225deg, var(--color-accent-primary-green) 358deg);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+    animation: wp-ai-spin 900ms linear infinite;
+  }
+
+  .wp-ai-orbit-gold {
+    background: conic-gradient(from 270deg, transparent 0deg, transparent 210deg, var(--color-accent-gold-yellow) 356deg);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
+    animation: wp-ai-spin 1500ms linear infinite reverse;
+  }
+
+  .wp-ai-core {
+    animation: wp-ai-pulse 1200ms ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wp-ai-orbit,
+  .wp-ai-orbit-gold {
+    background: var(--color-accent-primary-green);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+    animation: none;
+  }
+
+  .wp-ai-core {
+    animation: wp-ai-pulse 2400ms ease-in-out infinite;
+  }
+}
+
+/* Floating navbar tab (2026-10-30): a top-hung bar on ~88% of the viewport
+   with large rounded bottom corners and concave "horn" flares at the outer
+   ends — the older-iPhone-notch silhouette. Pure geometry: the horns are two
+   concave arcs painted with the same frosted token fill as the bar body; the
+   blur itself is backdrop-filter. Not liquid glass: no inner highlight, no
+   heavy shadow — surface tokens only, no borders. */
+@layer components {
+  .wp-nav-shell {
+    --wp-nav-bg: rgba(28, 29, 34, 0.72); /* surface-card-base @ 72% */
+    --wp-horn: 10px;
+    --wp-round: 18px;
+  }
+
+  @media (min-width: 640px) {
+    .wp-nav-shell {
+      --wp-horn: 14px;
+      --wp-round: 24px;
+    }
+  }
+
+  .wp-nav-horn {
+    position: absolute;
+    top: 0;
+    width: var(--wp-horn);
+    height: var(--wp-horn);
+    pointer-events: none;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+
+  /* Left horn: arc tangent to the viewport top edge, curving into the bar's
+     left wall: transparent inside the arc, frosted fill outside — no
+     hairline band. */
+  .wp-nav-horn-l {
+    left: calc(-1 * var(--wp-horn));
+    background: radial-gradient(
+      circle at 0% 100%,
+      transparent calc(var(--wp-horn) - 1px),
+      var(--wp-nav-bg) calc(var(--wp-horn) - 1px)
+    );
+  }
+
+  /* Right horn: mirrored. */
+  .wp-nav-horn-r {
+    right: calc(-1 * var(--wp-horn));
+    background: radial-gradient(
+      circle at 100% 100%,
+      transparent calc(var(--wp-horn) - 1px),
+      var(--wp-nav-bg) calc(var(--wp-horn) - 1px)
+    );
+  }
+}
+
+/* !!! Layered base: every legacy raw rule below sits in @layer base.
+   Tailwind v4 generates utilities inside @layer utilities, and UNLAYERED
+   author CSS always beats layered CSS — an unlayered `a { color: … }` or
+   `button { padding: … }` was silently overriding every text-color / padding /
+   radius utility on buttons and links (blank green pills, forced underline).
+   Inside the base layer, utilities correctly win over these defaults. */
+@layer base {
+  /* Focus visible styles */
+  *:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  /* Transitions limited to color, background and opacity, 120ms ease-out */
+  * {
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity;
+    transition-duration: 120ms;
+    transition-timing-function: ease-out;
+  }
+
+  /* Disable transitions for reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition-duration: 0ms !important;
+    }
+  }
+
+  /* Custom checkbox styles - Zarss style pill checkbox */
+  input[type="checkbox"] {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--color-border-subtle);
+    border-radius: 9999px;
+    background-color: var(--color-surface-high);
+    cursor: pointer;
+    flex-shrink: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  input[type="checkbox"]:checked {
+    background-color: var(--color-accent-primary-green);
+    border-color: var(--color-accent-primary-green);
+  }
+
+  input[type="checkbox"]:checked::after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 2px;
+    width: 4px;
+    height: 8px;
+    border: solid var(--color-surface-canvas);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+
+  input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--color-accent-primary-green);
+    outline-offset: 2px;
+  }
+
+  input[type="checkbox"]:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Scrollbar styles */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-bg);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-surface-high);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-text-muted);
+  }
+
+  /* Input styles */
+  input[type="text"],
+  input[type="number"],
+  input[type="date"],
+  input[type="email"],
+  input[type="password"],
+  textarea,
+  select {
+    background-color: var(--color-surface-high);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: var(--color-text-primary);
+    font-size: 14px;
+    font-family: inherit;
+    transition: border-color 120ms ease-out, box-shadow 120ms ease-out;
+  }
+
+  input[type="text"]:hover,
+  input[type="number"]:hover,
+  input[type="date"]:hover,
+  input[type="email"]:hover,
+  input[type="password"]:hover,
+  textarea:hover,
+  select:hover {
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+
+  input[type="text"]:focus,
+  input[type="number"]:focus,
+  input[type="date"]:focus,
+  input[type="email"]:focus,
+  input[type="password"]:focus,
+  textarea:focus,
+  select:focus {
+    outline: none;
+    border-color: var(--color-accent-primary-green);
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.15);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  /* Button base styles */
+  button {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 9999px;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: all 120ms ease-out;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Link styles */
+  a {
+    color: var(--color-accent-primary-green);
+    text-decoration: none;
+    transition: color 120ms ease-out;
+  }
+
+  a:hover {
+    color: var(--color-accent-neon-mint);
+    text-decoration: underline;
+  }
+
+  /* Selection styles */
+  ::selection {
+    background-color: rgba(52, 211, 153, 0.3);
+    color: var(--color-text-primary);
+  }
+}

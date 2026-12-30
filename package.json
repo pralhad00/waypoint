@@ -1,0 +1,22 @@
+{
+  "name": "waypoint",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "workspaces": [
+    "client",
+    "server",
+    "shared"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run build -w shared && npm run build -w client && npm run build -w server",
+    "start": "npm run start -w server",
+    "test": "npm run test -w shared && npm run test -w client && npm run test -w server",
+    "lint": "oxlint",
+    "db:copy": "tsx scripts/db-copy.ts"
+  },
+  "devDependencies": {
+    "oxlint": "^1.89.0"
+  }
+}
